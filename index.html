@@ -1,271 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="theme-color"
-        content="#050918"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f4ec">
 
     <title>Bloom — A Little Garden</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
-<body>
+<body data-time="day" data-weather="clear">
 
-    <!-- =========================================
-         INTRO SCREEN
-    ========================================== -->
+<main class="app-shell">
 
-    <section
-        id="introScreen"
-        class="intro-screen"
-    >
+    <!-- INTRO SCREEN -->
+    <section class="intro-screen" id="introScreen">
 
-        <div class="stars intro-stars"></div>
+        <div class="intro-card">
 
-        <div class="intro-moon">
-            <div class="moon-shadow"></div>
-        </div>
+            <div class="brand-mark">✿</div>
 
-        <div class="intro-content">
+            <p class="eyebrow">A LITTLE SPACE TO BREATHE</p>
 
-            <p class="eyebrow">
-                A QUIET PLACE
-            </p>
-
-            <h1>
-                Bloom
-            </h1>
+            <h1>Bloom</h1>
 
             <p class="intro-subtitle">
-                A Little Garden
-            </p>
-
-            <p class="intro-description">
-                A small garden waiting for you.
-                <br>
-                Plant a flower and let it bloom.
+                Plant a little joy, one flower at a time.
             </p>
 
             <button
+                class="button button-primary button-large"
                 id="enterGarden"
-                class="enter-button"
-                type="button"
-            >
-                <span>Enter the Garden</span>
-                <span class="button-arrow">→</span>
+                type="button">
+
+                Enter your garden →
             </button>
 
+            <p class="intro-footnote">
+                Your flowers are saved on this device.
+            </p>
+
         </div>
+
+        <div class="intro-flower intro-flower-one">✿</div>
+        <div class="intro-flower intro-flower-two">❀</div>
 
     </section>
 
 
-    <!-- =========================================
-         GARDEN SCREEN
-    ========================================== -->
+    <!-- GARDEN SCREEN -->
+    <section class="garden-screen hidden" id="gardenScreen">
 
-    <section
-        id="gardenScreen"
-        class="garden-screen hidden"
-    >
+        <!-- HEADER -->
+        <header class="topbar">
 
-        <!-- Stars -->
+            <a class="wordmark" href="#" aria-label="Bloom home">
+                <span class="wordmark-icon">✿</span>
+                bloom<span class="wordmark-period">.</span>
+            </a>
 
-        <div class="stars garden-stars"></div>
-
-
-        <!-- Moon -->
-
-        <div class="garden-moon">
-            <div class="garden-moon-shadow"></div>
-        </div>
-
-
-        <!-- Clouds -->
-
-        <div class="small-cloud cloud-one"></div>
-        <div class="small-cloud cloud-two"></div>
-
-
-        <!-- =====================================
-             HEADER
-        ====================================== -->
-
-        <header class="garden-header">
-
-            <p class="garden-label">
-                YOUR LITTLE GARDEN
-            </p>
-
-            <h2>
-                Let it bloom.
-            </h2>
-
-            <p class="garden-instruction">
-                Tap the ground to plant
-            </p>
-
-        </header>
-
-
-        <!-- =====================================
-             GARDEN
-        ====================================== -->
-
-        <main
-            id="garden"
-            class="garden"
-        >
-
-            <!-- Horizon light -->
-
-            <div class="ground-light"></div>
-
-
-            <!-- Visible back grass -->
-
-            <div class="back-grass"></div>
-
-
-            <!-- =================================
-                 FLOWER LAYER
-
-                 Flowers are placed here.
-            ================================== -->
-
-            <div
-                id="flowerLayer"
-                class="flower-layer"
-            ></div>
-
-
-            <!-- =================================
-                 PLANTING ZONE
-
-                 ONLY THIS AREA CAN BE CLICKED.
-                 It follows the grass shape.
-            ================================== -->
-
-            <div
-                id="plantZone"
-                class="plant-zone"
-                aria-label="Garden planting area"
-            ></div>
-
-
-            <!-- =================================
-                 FIREFLIES
-            ================================== -->
-
-            <div class="fireflies">
-
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-
-            </div>
-
-
-            <!-- =================================
-                 FRONT GRASS
-            ================================== -->
-
-            <div class="front-grass"></div>
-
-
-            <!-- =================================
-                 BUTTERFLY
-            ================================== -->
-
-            <div class="butterfly">
-
-                <div
-                    class="butterfly-wing wing-left"
-                ></div>
-
-                <div class="butterfly-body"></div>
-
-                <div
-                    class="butterfly-wing wing-right"
-                ></div>
-
-            </div>
-
-
-            <!-- =================================
-                 BOTTOM UI
-            ================================== -->
-
-            <div class="garden-ui">
-
-                <div
-                    id="flowerCounter"
-                    class="flower-counter"
-                >
-
-                    <span id="countNumber">
-                        0
-                    </span>
-
-                    <span id="countText">
-                        blooms
-                    </span>
-
-                </div>
-
+            <div class="topbar-actions">
 
                 <button
-                    id="clearBtn"
-                    class="clear-button"
+                    class="button button-soft"
+                    id="timeBtn"
                     type="button"
-                >
-                    Clear
+                    aria-pressed="false">
+                    ☼ Day mode
+                </button>
+
+                <button
+                    class="button button-soft"
+                    id="weatherBtn"
+                    type="button"
+                    aria-pressed="false">
+                    ☁ Weather: clear
+                </button>
+
+                <button
+                    class="button button-soft"
+                    id="musicBtn"
+                    type="button"
+                    aria-pressed="false">
+                    ♫ Music Off
                 </button>
 
             </div>
 
+        </header>
 
-            <!-- =================================
-                 TAP HINT
-            ================================== -->
 
-            <div
-                id="tapHint"
-                class="tap-hint"
-            >
+        <!-- WELCOME SECTION -->
+        <section class="welcome-row">
 
-                <span class="tap-dot"></span>
+            <div>
 
-                Tap the ground to plant
+                <p class="eyebrow">YOUR OWN LITTLE ESCAPE</p>
+
+                <h2>
+                    A garden that grows with you<span class="heading-period">.</span>
+                </h2>
+
+                <p class="welcome-copy">
+                    Choose a flower, then tap anywhere on the grass to plant it.
+                </p>
 
             </div>
 
-        </main>
+            <div class="stat-card" aria-live="polite">
+
+                <span class="stat-icon">✿</span>
+
+                <span class="stat-number" id="countNumber">0</span>
+
+                <span class="stat-label">flowers planted</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- GARDEN PANEL -->
+        <section class="garden-panel">
+
+            <!-- TOOLBAR -->
+            <div class="garden-toolbar">
+
+                <div class="flower-picker-wrap">
+
+                    <span class="toolbar-label">PICK A FLOWER</span>
+
+                    <div
+                        class="flower-picker"
+                        role="group"
+                        aria-label="Choose flower type">
+
+                        <button
+                            class="flower-choice selected"
+                            type="button"
+                            data-flower="tulip"
+                            aria-pressed="true">
+
+                            <span>🌷</span>
+                            <small>Tulip</small>
+
+                        </button>
+
+                        <button
+                            class="flower-choice"
+                            type="button"
+                            data-flower="daisy"
+                            aria-pressed="false">
+
+                            <span>🌼</span>
+                            <small>Daisy</small>
+
+                        </button>
+
+                        <button
+                            class="flower-choice"
+                            type="button"
+                            data-flower="sunflower"
+                            aria-pressed="false">
+
+                            <span>🌻</span>
+                            <small>Sunflower</small>
+
+                        </button>
+
+                        <button
+                            class="flower-choice"
+                            type="button"
+                            data-flower="rose"
+                            aria-pressed="false">
+
+                            <span>🌹</span>
+                            <small>Rose</small>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="garden-actions">
+
+                    <button
+                        class="button button-soft"
+                        id="undoBtn"
+                        type="button"
+                        disabled>
+
+                        ↶ Undo
+
+                    </button>
+
+                    <button
+                        class="button button-danger"
+                        id="clearBtn"
+                        type="button">
+
+                        Remove all
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERACTIVE GARDEN -->
+            <div class="garden" id="garden">
+
+                <div class="sky-decoration sun"></div>
+
+                <div class="cloud cloud-one"></div>
+
+                <div class="cloud cloud-two"></div>
+
+                <div class="distant-hills"></div>
+
+
+                <!-- PLANTING AREA -->
+                <div class="garden-ground" id="plantZone">
+
+                    <div class="ground-shine"></div>
+
+                </div>
+
+
+                <!-- WEATHER EFFECTS -->
+                <div
+                    class="weather-layer"
+                    id="weatherLayer"
+                    aria-hidden="true">
+                </div>
+
+
+                <!-- FLOWERS -->
+                <div
+                    class="flower-layer"
+                    id="flowerLayer">
+                </div>
+
+
+                <!-- BUTTERFLIES -->
+                <div
+                    class="butterfly-layer"
+                    id="butterflyLayer"
+                    aria-hidden="true">
+                </div>
+
+
+                <!-- EMPTY GARDEN MESSAGE -->
+                <div class="tap-hint" id="tapHint">
+
+                    <span>＋</span>
+
+                    <b>Your garden is waiting</b>
+
+                    <small>
+                        Tap the grass to plant your first flower
+                    </small>
+
+                </div>
+
+
+                <!-- GARDEN CAPTION -->
+                <div class="garden-caption">
+
+                    <span class="caption-dot"></span>
+
+                    Made with a little patience and a lot of love
+
+                </div>
+
+            </div>
+
+
+            <p class="garden-tip">
+                <span>✦</span>
+                Tip: Click a flower to remove just that one.
+                Your garden saves automatically.
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>Bloom — A Little Garden</span>
+
+            <span>Take a breath. Let things grow.</span>
+
+        </footer>
 
     </section>
 
+</main>
 
-    <!-- JAVASCRIPT -->
 
-    <script src="script.js"></script>
+<!-- NOTIFICATION -->
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- 10-FLOWER MILESTONE -->
+<div class="modal hidden" id="milestoneModal" role="dialog" aria-modal="true" aria-labelledby="milestoneTitle">
+    <div class="modal-backdrop" data-close="milestoneModal"></div>
+
+    <div class="modal-card">
+        <button class="modal-close" id="milestoneClose" type="button" aria-label="Close">×</button>
+
+        <div class="modal-mark">🌷</div>
+
+        <p class="eyebrow">A MILESTONE IN YOUR GARDEN</p>
+
+        <h2 id="milestoneTitle">For Mawie Shene</h2>
+
+        <div class="modal-message">
+            <p>Hi, Mawie Shene! ❤️</p>
+
+            <p>I created something special for you. It's called <em>Bloom — A Little Garden</em>, a little website that I made just for you. 🌸</p>
+
+            <p>You might wonder why I chose a garden full of flowers. It's because, to me, you're like a beautiful flower in a garden. You have a beauty that makes things feel brighter, a presence that makes ordinary moments feel special, and a charm that makes you stand out in your own way. 🌷🌻</p>
+
+            <p>Just like flowers need sunlight and care to bloom, I hope life always gives you reasons to smile, people who appreciate you, and moments that remind you how beautiful you are—not just on the outside, but in the way you make the world around you feel.</p>
+
+            <p>Every little detail in this garden was made with you in mind. It's my simple way of showing you that sometimes, even a small creation can carry a big meaning. I may not have a real garden full of flowers to give you, but I made you a little one of your own. 🌿🦋</p>
+
+            <p><strong>If you were a flower, you'd be the one I'd always look for in the garden.</strong> 🌸</p>
+
+            <p>I hope this little garden makes you smile whenever you visit it. And whenever you see it, I hope you remember that someone took the time to create something just for you, simply because they think you're beautiful and worth the effort.</p>
+
+            <p>Keep blooming, Mawie Shene. You deserve all the beautiful things life has to offer. 🌷💗</p>
+
+            <p class="modal-signoff"><em>With a little thought, a little creativity, and a garden full of flowers, just for you.</em> 🌸✨</p>
+        </div>
+
+        <button class="button button-primary button-large modal-action" id="milestoneAction" type="button">Keep blooming 🌸</button>
+    </div>
+</div>
 
 </body>
-
 </html>
